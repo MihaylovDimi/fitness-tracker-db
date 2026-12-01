@@ -19,3 +19,8 @@ jobs:
 
       - name: Run Unit Tests
         run: python manage.py test -v 2
+
+      - name: Lint with flake8
+        run: |
+          pip install flake8
+          flake8 --exclude=.git,__pycache__,migrations .

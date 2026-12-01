@@ -1,3 +1,1 @@
-from django.shortcuts import render
-
-# Create your views here.
+# Views will be added when the FitnessTracker needs web pages.

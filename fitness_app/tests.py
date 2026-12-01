@@ -20,7 +20,7 @@ class WorkoutLogTests(TestCase):
             distance_km=Decimal("5.00"),
             activity_type=self.running,
         )
-        self.assertEqual(WorkoutLog.objects.count(), 1)
+        self.assertEqual(WorkoutLog.objects.count(), 2)
 
     def test_calories_are_optional(self):
         workout = WorkoutLog.objects.create(

@@ -30,3 +30,13 @@ type of every existing workout. The change was split into three steps:
 After migrating, all three workouts kept their activity type, so no
 data was lost. Migration 0005 also has a reverse function, so the
 whole change can be rolled back.
+
+## Technical spike: indexing (optional task)
+
+| Migration | Change | Type |
+|-----------|--------|------|
+| 0007_index_activity_date | Add a database index on activity_date for faster run history retrieval | Non-breaking |
+
+The older migrations were reviewed but not squashed. Each one is small
+and records one step of the schema history, and rewriting migrations
+that have already been applied would add risk without real benefit.

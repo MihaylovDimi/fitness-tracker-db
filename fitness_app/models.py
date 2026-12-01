@@ -13,7 +13,7 @@ class ActivityType(models.Model):
 class WorkoutLog(models.Model):
     """One logged workout in the FitnessTracker."""
 
-    activity_date = models.DateField()
+    activity_date = models.DateField(db_index=True)
     distance_km = models.DecimalField(max_digits=5, decimal_places=2)
     calories = models.PositiveIntegerField(null=True, blank=True)
     activity_type = models.ForeignKey(

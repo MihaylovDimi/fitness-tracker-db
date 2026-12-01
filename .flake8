@@ -1,0 +1,4 @@
+[flake8]
+exclude = .git,__pycache__,migrations
+per-file-ignores =
+    fitness_tracker/settings.py:E501

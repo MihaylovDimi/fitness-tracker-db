@@ -1,0 +1,9 @@
+# Week 9 Reflection
+
+## 1. Why is it better to evolve the DB iteratively rather than designing a complex schema in Week 1?
+
+Today, I started with a simple database containing only three fields: ID, date and distance. Calories, categories and the `ActivityType` table were introduced later as new customer requirements. If I had designed the entire database at the beginning, I would have made assumptions about features that might never be needed. For example, I did not initially know that categories would require a separate table. This is why Big Up-Front Design (BUFD) can introduce unnecessary complexity and goes against the YAGNI principle. After each migration, the application continued to work and the existing records were preserved. From this exercise, I understood that developing the database gradually makes changes easier and less expensive. It also helps prevent rigidity and supports Agile Principle 10 by avoiding unnecessary work.
+
+## 2. How does the ability to perform a Rollback support the Agile value of "Responding to change over following a plan"?
+
+During today's exercise, I used the `migrate fitness_app 0001` command to remove the `calories` column within seconds. I then reapplied the migration without losing the existing workout records. Migration 0005 also includes a reverse function called `restore_categories`, which allows the breaking change to be rolled back. Having the ability to roll back changes gives developers more confidence to experiment with new requirements. If a change does not work as expected, the team can return to a previous database structure. Another benefit is that migration files are stored in Git, making each database change visible and traceable. For me, this demonstrates how migrations support the Agile value of responding to change rather than being restricted by the original plan.

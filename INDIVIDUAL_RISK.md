@@ -66,3 +66,19 @@ Although these settings have not caused problems in Codespaces, they represent a
 ### Proposed Refactoring
 
 I would refactor the settings file by reading `SECRET_KEY` and `DEBUG` from environment variables, with debugging disabled by default. I would also replace the exposed key, configure `ALLOWED_HOSTS` for the production server and correct the existing formatting issues.
+
+## Task 5: Spiral Model vs Agile
+
+The Spiral Model (Boehm, 1988) manages risk through a dedicated risk assessment phase within each development cycle, which can involve extensive planning and documentation. In contrast, Agile manages risks continuously through short iterations, daily stand-ups, retrospectives and a risk-adjusted backlog. In the FitnessTracker project, requirements changed regularly, including the introduction of calories, categories and a separate activity type table. I believe Agile is more suitable for this project because it allows the team to identify and address new risks as requirements change, rather than waiting for the next formal risk assessment.
+
+## Reflection Questions
+
+### 1. How does treating risk mitigation as a backlog item help the team maintain a Sustainable Pace?
+
+Adding risk mitigation to the backlog makes the work visible and allows the team to include it in its planned capacity. In my Risk-Adjusted Backlog, I placed the PostgreSQL Technical Spike as the highest-priority item because database failure could have serious consequences. Ignoring risks to deliver more features today can create additional work in the future, which the lecture describes as "borrowing tomorrow's energy to get a bit more done today". By limiting the spike to one working day, I can investigate the risk without spending unnecessary time on it. This approach helps reduce technical debt, unexpected problems and overtime.
+
+### 2. Why is a "Technical Spike" often the best way to handle high-uncertainty risks in Agile?
+
+A technical spike lets developers investigate a problem before committing to a solution or making an unreliable estimate. In my FitnessTracker project, I do not yet know whether migration 0005 will work correctly on PostgreSQL. A one-day spike would let me test this without risking real user data. The main purpose of the spike is to gain knowledge rather than produce finished code. Even if the experiment fails, the time spent investigating is limited. The results would help me make more accurate estimates and divide the work into smaller tasks. This follows the idea from the lecture: "Don't guess; spike it".
+
+Sources: Week 11 lecture slides; Boehm (1988); Martin (2013); Beck et al. (2001).

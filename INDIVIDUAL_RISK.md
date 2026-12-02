@@ -54,3 +54,15 @@ The backlog combines customer features with risk mitigation tasks, so that risk 
 |------|--------------|------|-----------|
 | 1 | Technical Spike: test all migrations on PostgreSQL with realistic data (story above) | Risk Reduction | Risk 1 |
 | 2 | As a user, I want to log a workout without a distance, so that I can record activities
+
+## Task 4: Technical Debt and Latent Risk
+
+### Code Evidence
+
+I identified technical debt in `fitness_tracker/settings.py`, where the `SECRET_KEY` is hardcoded, `DEBUG` is set to `True`, and `ALLOWED_HOSTS` is empty. During Week 10, I also excluded long lines in this file from flake8 checks instead of correcting them. This goes against the Boy Scout Rule because I left the existing problems unresolved.
+
+Although these settings have not caused problems in Codespaces, they represent a latent security risk. The repository is public, so the key is already exposed. If the application were deployed with these settings, the exposed key and debugging information could create security vulnerabilities. Fixing these issues under pressure could lead to overtime and developer burnout.
+
+### Proposed Refactoring
+
+I would refactor the settings file by reading `SECRET_KEY` and `DEBUG` from environment variables, with debugging disabled by default. I would also replace the exposed key, configure `ALLOWED_HOSTS` for the production server and correct the existing formatting issues.

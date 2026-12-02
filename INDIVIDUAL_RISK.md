@@ -31,3 +31,26 @@ Risk 1 has the highest priority score, so it is turned into a mitigation story i
 ### Justification: Rigidity as a High-Impact Technical Risk
 
 Rigidity is a high-impact technical risk because Agile development depends on the ability to respond to changing requirements. When a design is difficult to change, even a small customer request can require changes across several parts of the system. For example, if `distance_km` were hardcoded throughout FitnessTracker, adding activities such as yoga without a distance would require changes in multiple places. This would make development estimates less reliable and increase technical debt. Over time, the team might start avoiding or delaying changes, which goes against Agile Principle 2: "Welcome changing requirements, even late in development." It could also slow down development and lead to overtime, making it difficult to maintain a sustainable pace.
+
+## Task 3: Mitigation Story
+
+### User Story
+
+> As a developer, I want to perform a timeboxed Technical Spike to test all database migrations on PostgreSQL using realistic sample data, so that I can reduce the risk of data corruption during production deployment.
+
+### Acceptance Criteria
+
+- **AC1: Database compatibility.** All seven migrations must run successfully on an empty PostgreSQL database without errors.
+- **AC2: Data integrity.** Migration 0005 must correctly associate at least 100 sample activity records, including Running, Cycling and Swimming, with their corresponding activity types. No records should be lost or left without an activity type.
+- **AC3: Rollback.** Rolling back to migration 0003 must restore the original text category for every activity without losing any activity records.
+- **AC4: Continuous Integration.** The CI pipeline must run all existing unit tests against PostgreSQL, with all tests passing.
+- **AC5: Timeboxing and documentation.** The Technical Spike must be limited to one working day, completed in a separate branch named `risk-mitigation-spike`, and its results and any identified issues must be documented.
+
+### Risk-Adjusted Backlog
+
+The backlog combines customer features with risk mitigation tasks, so that risk work is planned like any other item.
+
+| Rank | Backlog item | Type | Addresses |
+|------|--------------|------|-----------|
+| 1 | Technical Spike: test all migrations on PostgreSQL with realistic data (story above) | Risk Reduction | Risk 1 |
+| 2 | As a user, I want to log a workout without a distance, so that I can record activities

@@ -15,3 +15,19 @@ The project failed because the database required every activity to have a `dista
 ### 3. Process Risk: Dependency on a Single Developer
 
 The project failed because all development and technical knowledge depended on a single developer, creating a bus factor of one. There was no code review process, and important technical decisions were not sufficiently documented. When the developer became unavailable, nobody else had enough knowledge of the system to resolve production issues or continue development.
+
+## Task 2: Risk Management Table
+
+Scoring: Low = 1, Medium = 2, High = 3. Priority score = Impact × Probability.
+
+| # | Risk Description | Category | Impact | Probability | Priority score |
+|---|------------------|----------|--------|-------------|----------------|
+| 1 | Migrations and the data migration (0005) were only tested with SQLite and fail on PostgreSQL, corrupting user records (Fragility) | Technical | High | High | 9 |
+| 2 | The required `distance_km` field does not fit activities such as yoga or weight training, so the model must be reworked after release | Requirement | Medium | High | 6 |
+| 3 | All knowledge depends on one developer with no code review, so work stops if that person is unavailable | Process | High | Medium | 6 |
+
+Risk 1 has the highest priority score, so it is turned into a mitigation story in Task 3.
+
+### Justification: Rigidity as a High-Impact Technical Risk
+
+Rigidity is a high-impact technical risk because Agile development depends on the ability to respond to changing requirements. When a design is difficult to change, even a small customer request can require changes across several parts of the system. For example, if `distance_km` were hardcoded throughout FitnessTracker, adding activities such as yoga without a distance would require changes in multiple places. This would make development estimates less reliable and increase technical debt. Over time, the team might start avoiding or delaying changes, which goes against Agile Principle 2: "Welcome changing requirements, even late in development." It could also slow down development and lead to overtime, making it difficult to maintain a sustainable pace.
